@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Megham — Fine Artisan Chocolate</title>
+
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+    <!-- Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ── Custom Cursor ────────────────────────────────── -->
+    <div class="cursor" id="cursor">
+        <!-- SVG cocoa-bean shape -->
+        <svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="12" cy="18" rx="9" ry="13" fill="var(--cursor-fill)" />
+            <path d="M12 5 Q14 10 12 15 Q10 10 12 5Z" fill="var(--cursor-crease)" opacity="0.5"/>
+            <ellipse cx="12" cy="18" rx="9" ry="13" fill="none" stroke="var(--gold)" stroke-width="0.8"/>
+        </svg>
+    </div>
+
+    <!-- ── Navigation ───────────────────────────────────── -->
+    <nav class="nav" id="nav">
+        <div class="nav-logo">
+            <a href="#">MEGHAM</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#craft">The Craft</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#origins">Origins</a></li>
+        </ul>
+        <div class="nav-actions">
+            <!-- Dark / Light toggle -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+                <span class="t-sun">☀</span>
+                <span class="t-moon">☽</span>
+            </button>
+            <button class="btn-nav">Shop Now</button>
+        </div>
+        <!-- Mobile hamburger -->
+        <button class="nav-burger" id="navBurger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- ── HERO SECTION ──────────────────────────────────── -->
+    <section class="hero" id="hero">
+        <!-- Three.js renders here -->
+        <canvas id="hero-canvas"></canvas>
+
+        <div class="hero-content" id="heroContent">
+            <div class="hero-eyebrow">Est. 2024 &nbsp;·&nbsp; Artisan Craft</div>
+            <h1 class="hero-title">
+                <span class="hero-line">Pure</span>
+                <span class="hero-line hero-italic">Chocolate</span>
+                <span class="hero-line">Perfection</span>
+            </h1>
+            <p class="hero-sub">From hand-selected cacao to your hands — every bar tells a story of exceptional craftsmanship.</p>
+            <div class="hero-cta">
+                <button class="btn-primary">Discover Collection</button>
+                <button class="btn-ghost">Our Story ↓</button>
+            </div>
+        </div>
+
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+
+        <!-- Grain overlay -->
+        <div class="grain"></div>
+    </section>
+
+    <!-- ── STORY SECTION ─────────────────────────────────── -->
+    <section class="story" id="story">
+        <div class="story-wrap">
+            <div class="story-left">
+                <div class="section-label reveal-up">Our Philosophy</div>
+                <h2 class="story-h2 reveal-up">Chocolate as it was<br><em>meant to be.</em></h2>
+                <p class="story-p reveal-up">At Megham, we believe chocolate is not merely a sweet — it is a journey. From the misty highlands of cacao farms to the precise temperature of our tempering rooms, every step is guided by an obsession with quality.</p>
+                <p class="story-p reveal-up">We source single-origin beans, building direct relationships with farmers who share our vision of excellence and sustainability.</p>
+                <div class="story-stats reveal-up">
+                    <div class="stat">
+                        <span class="stat-n" data-target="12">0</span>
+                        <span class="stat-l">Origin Countries</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-n">48h</span>
+                        <span class="stat-l">Conching Time</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-n" data-target="72">0</span><span class="stat-n">%</span>
+                        <span class="stat-l">Min. Cacao Content</span>
+                    </div>
+                </div>
+            </div>
+            <div class="story-right reveal-right">
+                <div class="story-img-block">
+                    <!-- Decorative chocolate texture block -->
+                    <div class="choc-grid">
+                        <div class="choc-piece" style="--d:0s"></div>
+                        <div class="choc-piece" style="--d:.1s"></div>
+                        <div class="choc-piece" style="--d:.2s"></div>
+                        <div class="choc-piece" style="--d:.15s"></div>
+                        <div class="choc-piece" style="--d:.05s"></div>
+                        <div class="choc-piece" style="--d:.25s"></div>
+                        <div class="choc-piece" style="--d:.3s"></div>
+                        <div class="choc-piece" style="--d:.1s"></div>
+                        <div class="choc-piece" style="--d:.2s"></div>
+                    </div>
+                    <div class="story-badge">Single Origin · Estate Grown</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── CRAFT / BREAK SECTION ────────────────────────── -->
+    <section class="break-section" id="craft">
+        <div class="break-header reveal-up">
+            <div class="section-label">The Craft</div>
+            <h2 class="break-h2">Crafted to <em>Break</em><br>Open Your Senses</h2>
+        </div>
+        <!-- Three.js chocolate break -->
+        <canvas id="break-canvas"></canvas>
+        <div class="break-footer reveal-up">
+            <p class="break-p">The snap of a perfect chocolate — that crystalline fracture — is the sound of precision. Of cacao butter aligned at exactly 31.1°C. Of time and temperature in perfect harmony.</p>
+        </div>
+    </section>
+
+    <!-- ── ORIGINS / COCOA BEANS SECTION ────────────────── -->
+    <section class="origins" id="origins">
+        <!-- Three.js floating beans -->
+        <canvas id="beans-canvas"></canvas>
+        <div class="origins-content reveal-up">
+            <div class="section-label">Origins</div>
+            <h2 class="origins-h2">From Earth<br>to Excellence</h2>
+            <p class="origins-p">Each cacao bean carries the memory of its terroir — the mineral-rich soil, the mountain mist, the hands that harvested it. We honour that memory in every bar.</p>
+            <ul class="regions">
+                <li class="region reveal-up"><span class="rdot"></span>Ecuador &nbsp;·&nbsp; Arriba Nacional</li>
+                <li class="region reveal-up"><span class="rdot"></span>Ghana &nbsp;·&nbsp; Ashanti Gold</li>
+                <li class="region reveal-up"><span class="rdot"></span>Madagascar &nbsp;·&nbsp; Sambirano Valley</li>
+                <li class="region reveal-up"><span class="rdot"></span>Vietnam &nbsp;·&nbsp; Ben Tre Province</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ── COLLECTION SECTION ────────────────────────────── -->
+    <section class="collection" id="collection">
+        <div class="collection-header reveal-up">
+            <div class="section-label">The Collection</div>
+            <h2 class="collection-h2">Signature Bars</h2>
+        </div>
+        <div class="collection-grid">
+
+            <div class="product-card reveal-up" style="--i:0">
+                <div class="p-visual dark-origin">
+                    <div class="p-bar-3d"></div>
+                    <span class="p-pct">72%</span>
+                </div>
+                <div class="p-info">
+                    <span class="p-origin">Ecuador</span>
+                    <h3 class="p-name">Dark Origin</h3>
+                    <p class="p-note">Deep forest berries, earthy undertones, lingering warmth</p>
+                    <div class="p-foot">
+                        <span class="p-price">₹ 840</span>
+                        <button class="btn-add">Add +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card featured reveal-up" style="--i:1">
+                <div class="p-visual grand-noir">
+                    <div class="p-bar-3d"></div>
+                    <span class="p-pct">88%</span>
+                    <span class="p-badge">Bestseller</span>
+                </div>
+                <div class="p-info">
+                    <span class="p-origin">Madagascar</span>
+                    <h3 class="p-name">Grand Noir</h3>
+                    <p class="p-note">Red fruit, jasmine, volcanic minerals, extraordinary depth</p>
+                    <div class="p-foot">
+                        <span class="p-price">₹ 1,120</span>
+                        <button class="btn-add">Add +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal-up" style="--i:2">
+                <div class="p-visual milk-gold">
+                    <div class="p-bar-3d"></div>
+                    <span class="p-pct">55%</span>
+                </div>
+                <div class="p-info">
+                    <span class="p-origin">Ghana</span>
+                    <h3 class="p-name">Milk &amp; Gold</h3>
+                    <p class="p-note">Honeyed caramel, roasted nuts, velvet cream finish</p>
+                    <div class="p-foot">
+                        <span class="p-price">₹ 760</span>
+                        <button class="btn-add">Add +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal-up" style="--i:3">
+                <div class="p-visual ivory-dream">
+                    <div class="p-bar-3d"></div>
+                    <span class="p-pct">40%</span>
+                </div>
+                <div class="p-info">
+                    <span class="p-origin">Vietnam</span>
+                    <h3 class="p-name">Ivory Dream</h3>
+                    <p class="p-note">Coconut blossom, lychee, vanilla orchid, silken luxury</p>
+                    <div class="p-foot">
+                        <span class="p-price">₹ 680</span>
+                        <button class="btn-add">Add +</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── QUOTE SECTION ────────────────────────────────── -->
+    <section class="quote-section">
+        <div class="quote-inner reveal-up">
+            <div class="quote-deco">"</div>
+            <blockquote class="main-quote">Chocolate is the first luxury. It has so many things wrapped up in it — deliciousness in the moment, and all the bittersweet memories of childhood.</blockquote>
+            <cite class="quote-attr">— Megham Manifesto</cite>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ────────────────────────────────────────── -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-logo">MEGHAM</div>
+                <p class="footer-tagline">Fine Artisan Chocolate</p>
+            </div>
+            <div class="footer-nav">
+                <div class="fcol">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">The Craft</a></li>
+                        <li><a href="#">Origins</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                    </ul>
+                </div>
+                <div class="fcol">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#">Dark Collection</a></li>
+                        <li><a href="#">Milk Collection</a></li>
+                        <li><a href="#">White Collection</a></li>
+                        <li><a href="#">Gift Sets</a></li>
+                    </ul>
+                </div>
+                <div class="fcol">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Newsletter</a></li>
+                        <li><a href="#">Wholesale</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bar">
+            <span>© 2024 Megham Chocolatiers. All rights reserved.</span>
+            <span>Crafted with obsessive care.</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
